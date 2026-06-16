@@ -1,0 +1,195 @@
+# Справочник достоверности доменов для навыка «Атлас».
+#
+# Тиры:
+#   A   — первичные официальные данные (ведомства, реестры, госстатистика)
+#   B+  — рецензируемая наука / сильные аналитические центры и соцопросы
+#   B   — качественные СМИ с фактчекингом, отраслевые издания
+#   C   — массовые СМИ, агрегаторы новостей, корпоративные блоги
+#   D   — анонимные блоги, форумы, соцсети, UGC без верификации
+#
+# Неизвестный домен → D по умолчанию (default_tier).
+# Тир присваивается ДОМЕНУ; навык корректирует его по контенту (нет автора −1,
+# старше 5 лет для запроса о «сейчас» −1, есть ссылки на первоисточник +1).
+#
+# ПОДДОМЕНЫ наследуют тир родителя: 13.rosstat.gov.ru → как rosstat.gov.ru (A).
+# Так покрываются терр. органы Росстата (NN.rosstat.gov.ru, NN = код региона) и
+# любые ведомственные поддомены. Сопоставляй по самому длинному совпадающему суффиксу.
+#
+# Это СТАРТОВЫЙ список (~150). Правь под себя: меняй tier, дополняй, добавляй note.
+# Формат записи:  домен: {tier: X, type: <ярлык>, note: <короткое пояснение>}
+
+default_tier: D
+
+domains:
+
+  # ── A · Госстатистика и финансовый регулятор ──────────────────────────────
+  rosstat.gov.ru:        {tier: A,  type: офиц-стат,  note: Росстат — первичная госстатистика}
+  gks.ru:                {tier: A,  type: офиц-стат,  note: старый домен Росстата (редиректы)}
+  fedstat.ru:            {tier: A,  type: офиц-стат,  note: ЕМИСС — единая межведомственная стат-система}
+  cbr.ru:                {tier: A,  type: офиц-фин,   note: Банк России — денежная и банковская статистика}
+  ach.gov.ru:            {tier: A,  type: офиц-контроль, note: Счётная палата}
+  eaeunion.org:          {tier: A,  type: офиц-наднац, note: ЕЭК / статистика ЕАЭС}
+
+  # ── A · Власть, парламент, право ──────────────────────────────────────────
+  kremlin.ru:            {tier: A,  type: офиц-власть, note: Президент РФ — указы, стенограммы}
+  government.ru:         {tier: A,  type: офиц-власть, note: Правительство РФ}
+  gov.ru:                {tier: A,  type: офиц-власть, note: портал органов власти}
+  council.gov.ru:        {tier: A,  type: офиц-власть, note: Совет Федерации}
+  duma.gov.ru:           {tier: A,  type: офиц-власть, note: Государственная Дума}
+  sozd.duma.gov.ru:      {tier: A,  type: офиц-право,  note: СОЗД — законопроекты и их статусы}
+  pravo.gov.ru:          {tier: A,  type: офиц-право,  note: офиц. интернет-портал правовой информации}
+  publication.pravo.gov.ru: {tier: A, type: офиц-право, note: офиц. опубликование НПА}
+  regulation.gov.ru:     {tier: A,  type: офиц-право,  note: проекты НПА (regulation)}
+  cikrf.ru:              {tier: A,  type: офиц-выборы, note: ЦИК России}
+
+  # ── A · Суды ──────────────────────────────────────────────────────────────
+  vsrf.ru:               {tier: A,  type: офиц-суд,   note: Верховный Суд РФ}
+  ksrf.ru:               {tier: A,  type: офиц-суд,   note: Конституционный Суд РФ}
+  sudrf.ru:              {tier: A,  type: офиц-суд,   note: ГАС «Правосудие» — суды общей юрисдикции}
+  arbitr.ru:             {tier: A,  type: офиц-суд,   note: арбитражная система}
+  kad.arbitr.ru:         {tier: A,  type: офиц-суд,   note: картотека арбитражных дел}
+
+  # ── A · Министерства и ведомства ──────────────────────────────────────────
+  minfin.gov.ru:         {tier: A,  type: офиц-ведомство, note: Минфин}
+  economy.gov.ru:        {tier: A,  type: офиц-ведомство, note: Минэкономразвития}
+  minzdrav.gov.ru:       {tier: A,  type: офиц-ведомство, note: Минздрав}
+  edu.gov.ru:            {tier: A,  type: офиц-ведомство, note: Минпросвещения}
+  minobrnauki.gov.ru:    {tier: A,  type: офиц-ведомство, note: Минобрнауки}
+  mintrud.gov.ru:        {tier: A,  type: офиц-ведомство, note: Минтруд}
+  minpromtorg.gov.ru:    {tier: A,  type: офиц-ведомство, note: Минпромторг}
+  digital.gov.ru:        {tier: A,  type: офиц-ведомство, note: Минцифры}
+  minenergo.gov.ru:      {tier: A,  type: офиц-ведомство, note: Минэнерго}
+  mnr.gov.ru:            {tier: A,  type: офиц-ведомство, note: Минприроды}
+  minstroyrf.gov.ru:     {tier: A,  type: офиц-ведомство, note: Минстрой}
+  mcx.gov.ru:            {tier: A,  type: офиц-ведомство, note: Минсельхоз}
+  minsport.gov.ru:       {tier: A,  type: офиц-ведомство, note: Минспорт}
+  mkrf.ru:               {tier: A,  type: офиц-ведомство, note: Минкультуры}
+  mid.ru:                {tier: A,  type: офиц-ведомство, note: МИД}
+  mvd.ru:                {tier: A,  type: офиц-ведомство, note: МВД — в т.ч. правовая статистика}
+  mchs.gov.ru:           {tier: A,  type: офиц-ведомство, note: МЧС}
+
+  # ── A · Службы, реестры, госданные ────────────────────────────────────────
+  nalog.gov.ru:          {tier: A,  type: офиц-реестр,  note: ФНС}
+  egrul.nalog.ru:        {tier: A,  type: офиц-реестр,  note: ЕГРЮЛ/ЕГРИП — выписки}
+  pb.nalog.ru:           {tier: A,  type: офиц-реестр,  note: «Прозрачный бизнес» ФНС}
+  rosreestr.gov.ru:      {tier: A,  type: офиц-реестр,  note: Росреестр}
+  fedresurs.ru:          {tier: A,  type: офиц-реестр,  note: ЕФРСБ/Федресурс — факты о юрлицах}
+  zakupki.gov.ru:        {tier: A,  type: офиц-реестр,  note: ЕИС в сфере закупок (44-ФЗ/223-ФЗ)}
+  bus.gov.ru:            {tier: A,  type: офиц-реестр,  note: гос/мун учреждения}
+  rkn.gov.ru:            {tier: A,  type: офиц-служба,  note: Роскомнадзор}
+  rospotrebnadzor.ru:    {tier: A,  type: офиц-служба,  note: Роспотребнадзор}
+  roszdravnadzor.gov.ru: {tier: A,  type: офиц-служба,  note: Росздравнадзор}
+  fas.gov.ru:            {tier: A,  type: офиц-служба,  note: ФАС}
+  rospatent.gov.ru:      {tier: A,  type: офиц-служба,  note: Роспатент}
+  fips.ru:               {tier: A,  type: офиц-реестр,  note: ФИПС — реестры патентов/ТЗ}
+  customs.gov.ru:        {tier: A,  type: офиц-служба,  note: ФТС}
+  roskazna.gov.ru:       {tier: A,  type: офиц-служба,  note: Казначейство}
+  genproc.gov.ru:        {tier: A,  type: офиц-служба,  note: Генпрокуратура}
+  epp.genproc.gov.ru:    {tier: A,  type: офиц-стат,    note: портал правовой статистики}
+  sledcom.ru:            {tier: A,  type: офиц-служба,  note: Следственный комитет}
+  fssp.gov.ru:           {tier: A,  type: офиц-служба,  note: ФССП}
+  fsin.gov.ru:           {tier: A,  type: офиц-служба,  note: ФСИН}
+  rst.gov.ru:            {tier: A,  type: офиц-служба,  note: Росстандарт}
+  favt.gov.ru:           {tier: A,  type: офиц-служба,  note: Росавиация}
+  sfr.gov.ru:            {tier: A,  type: офиц-фонд,    note: Социальный фонд России (СФР)}
+  pfr.gov.ru:            {tier: A,  type: офиц-фонд,    note: ПФР (исторический, до СФР)}
+
+  # ── B+ · Наука и аналитика ────────────────────────────────────────────────
+  cyberleninka.ru:       {tier: B+, type: наука,       note: КиберЛенинка — рецензируемые статьи, открыта}
+  elibrary.ru:           {tier: B+, type: наука,       note: eLibrary/РИНЦ — научный агрегатор (часть по доступу)}
+  scholar.google.com:    {tier: B+, type: наука-агр,   note: Google Scholar — агрегатор науки (проверяй первоисточник)}
+  dissercat.com:         {tier: B,  type: наука,       note: каталог диссертаций (агрегатор)}
+  ras.ru:                {tier: B+, type: наука,       note: Российская академия наук}
+  hse.ru:                {tier: B+, type: аналитика,   note: НИУ ВШЭ}
+  iq.hse.ru:             {tier: B+, type: наука-попул, note: IQ.HSE — научпоп от ВШЭ}
+  demoscope.ru:          {tier: B+, type: наука,       note: «Демоскоп Weekly» (ИДЕМ ВШЭ), демография}
+  ranepa.ru:             {tier: B+, type: аналитика,   note: РАНХиГС}
+  csr.ru:                {tier: B+, type: аналитика,   note: Центр стратегических разработок}
+  iep.ru:                {tier: B+, type: аналитика,   note: Институт Гайдара}
+  imemo.ru:              {tier: B+, type: аналитика,   note: ИМЭМО РАН}
+  inecon.org:            {tier: B+, type: аналитика,   note: Институт экономики РАН}
+  ecfor.ru:              {tier: B+, type: аналитика,   note: ИНП РАН — прогнозирование}
+  econs.online:          {tier: B+, type: аналитика,   note: ЭКОНС — просветительский проект ЦБ}
+  vciom.ru:              {tier: B+, type: соцопрос,    note: ВЦИОМ}
+  fom.ru:                {tier: B+, type: соцопрос,    note: ФОМ}
+  levada.ru:             {tier: B+, type: соцопрос,    note: Левада-Центр (статус иноагента; методология сильная)}
+  raexpert.ru:           {tier: B+, type: рейтинги,    note: «Эксперт РА» — кредитные рейтинги}
+  acra-ratings.ru:       {tier: B+, type: рейтинги,    note: АКРА}
+
+  # ── B · Качественные деловые и федеральные СМИ ────────────────────────────
+  kommersant.ru:         {tier: B,  type: СМИ-деловое, note: «Коммерсантъ»}
+  vedomosti.ru:          {tier: B,  type: СМИ-деловое, note: «Ведомости»}
+  rbc.ru:                {tier: B,  type: СМИ-деловое, note: РБК}
+  forbes.ru:             {tier: B,  type: СМИ-деловое, note: Forbes Россия}
+  expert.ru:             {tier: B,  type: СМИ-деловое, note: журнал «Эксперт»}
+  profile.ru:            {tier: B,  type: СМИ,         note: «Профиль»}
+  interfax.ru:           {tier: B,  type: агентство,   note: «Интерфакс»}
+  tass.ru:               {tier: B,  type: агентство,   note: ТАСС (госагентство)}
+  ria.ru:                {tier: B,  type: агентство,   note: РИА Новости (госагентство)}
+  rg.ru:                 {tier: B,  type: СМИ-офиц,    note: «Российская газета» (офиц. публикатор — тексты НПА = A)}
+  iz.ru:                 {tier: B,  type: СМИ,         note: «Известия»}
+  frankmedia.ru:         {tier: B,  type: СМИ-деловое, note: Frank Media — финансы}
+  dp.ru:                 {tier: B,  type: СМИ-деловое, note: «Деловой Петербург»}
+  fontanka.ru:           {tier: B,  type: СМИ-регион,  note: «Фонтанка» — сильное региональное}
+
+  # ── B · Отраслевые издания ────────────────────────────────────────────────
+  neftegaz.ru:           {tier: B,  type: отраслевое,  note: нефтегаз}
+  oilcapital.ru:         {tier: B,  type: отраслевое,  note: нефть и газ}
+  rupec.ru:              {tier: B,  type: отраслевое,  note: нефтехимия}
+  peretok.ru:            {tier: B,  type: отраслевое,  note: электроэнергетика}
+  bigpowernews.ru:       {tier: B,  type: отраслевое,  note: электроэнергетика}
+  comnews.ru:            {tier: B,  type: отраслевое,  note: телеком}
+  tadviser.ru:           {tier: B,  type: отраслевое,  note: ИТ/госцифра}
+  cnews.ru:              {tier: B,  type: отраслевое,  note: ИТ}
+  vademec.ru:            {tier: B,  type: отраслевое,  note: медбизнес}
+  medvestnik.ru:         {tier: B,  type: отраслевое,  note: здравоохранение}
+  agroinvestor.ru:       {tier: B,  type: отраслевое,  note: АПК}
+  gudok.ru:              {tier: B,  type: отраслевое,  note: ж/д транспорт}
+  erzrf.ru:              {tier: B,  type: отраслевое,  note: ЕРЗ.РФ — жилищное строительство, аналитика}
+  sostav.ru:             {tier: B,  type: отраслевое,  note: реклама и маркетинг}
+  retail.ru:             {tier: B,  type: отраслевое,  note: ритейл}
+  nplus1.ru:             {tier: B,  type: наука-попул, note: N+1 — научпоп с источниками}
+  indicator.ru:          {tier: B,  type: наука-попул, note: Indicator — наука}
+  garant.ru:             {tier: B,  type: право-агр,   note: «Гарант» — бесплатная часть правовой базы}
+  sudact.ru:             {tier: B,  type: право-агр,   note: «Судебные и нормативные акты РФ» (агрегатор)}
+
+  # ── C · Массовые СМИ и агрегаторы ─────────────────────────────────────────
+  lenta.ru:              {tier: C,  type: СМИ-массовое, note: Lenta.ru}
+  gazeta.ru:             {tier: C,  type: СМИ-массовое, note: Gazeta.ru}
+  mk.ru:                 {tier: C,  type: СМИ-массовое, note: «МК»}
+  kp.ru:                 {tier: C,  type: СМИ-массовое, note: «Комсомольская правда»}
+  aif.ru:                {tier: C,  type: СМИ-массовое, note: «АиФ»}
+  vesti.ru:              {tier: C,  type: СМИ-ТВ,       note: «Вести» / ВГТРК}
+  smotrim.ru:            {tier: C,  type: СМИ-ТВ,       note: ВГТРК (видеоплатформа)}
+  1tv.ru:                {tier: C,  type: СМИ-ТВ,       note: Первый канал}
+  ntv.ru:                {tier: C,  type: СМИ-ТВ,       note: НТВ}
+  ren.tv:                {tier: C,  type: СМИ-ТВ,       note: РЕН ТВ}
+  360tv.ru:              {tier: C,  type: СМИ-ТВ,       note: 360}
+  life.ru:               {tier: C,  type: СМИ-массовое, note: Life}
+  news.ru:               {tier: C,  type: СМИ-массовое, note: NEWS.ru}
+  vz.ru:                 {tier: C,  type: СМИ-массовое, note: «Взгляд»}
+  regnum.ru:             {tier: C,  type: СМИ-массовое, note: REGNUM}
+  eadaily.com:           {tier: C,  type: СМИ-массовое, note: EADaily}
+  pravda.ru:             {tier: C,  type: СМИ-массовое, note: Pravda.ru}
+  banki.ru:              {tier: C,  type: корп-портал,  note: Banki.ru — финансовый портал/маркетплейс}
+  finam.ru:              {tier: C,  type: корп-портал,  note: «Финам» — брокерская аналитика}
+  vc.ru:                 {tier: C,  type: блог-платформа, note: vc.ru — UGC по бизнесу/ИТ}
+  habr.com:              {tier: C,  type: блог-платформа, note: Habr — UGC, тех (качество плавает)}
+  news.mail.ru:          {tier: C,  type: агрегатор,    note: агрегатор новостей Mail}
+  news.rambler.ru:       {tier: C,  type: агрегатор,    note: агрегатор Rambler}
+  ru.wikipedia.org:      {tier: C,  type: энциклопедия, note: вторичная; отличная навигация по первоисточникам — стартовая точка, не источник}
+
+  # ── D · UGC, соцсети, форумы ──────────────────────────────────────────────
+  dzen.ru:               {tier: D,  type: UGC,         note: Дзен — пользовательский контент}
+  zen.yandex.ru:         {tier: D,  type: UGC,         note: Дзен (старый домен)}
+  pikabu.ru:             {tier: D,  type: форум,       note: Pikabu}
+  livejournal.com:       {tier: D,  type: блог,        note: ЖЖ}
+  vk.com:                {tier: D,  type: соцсеть,     note: ВКонтакте}
+  ok.ru:                 {tier: D,  type: соцсеть,     note: Одноклассники}
+  t.me:                  {tier: D,  type: telegram,    note: Telegram-каналы — без верификации}
+  youtube.com:           {tier: D,  type: видео-UGC,   note: YouTube}
+  rutube.ru:             {tier: D,  type: видео-UGC,   note: RuTube}
+  yaplakal.com:          {tier: D,  type: форум,       note: форум}
+  fishki.net:            {tier: D,  type: развлекат,   note: развлекательный агрегатор}
+  otvet.mail.ru:         {tier: D,  type: q-a,         note: «Ответы Mail» — без верификации}
+  yandex.ru:             {tier: D,  type: q-a,         note: Яндекс.Кью и пользовательские сервисы}
